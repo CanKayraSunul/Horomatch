@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HoroMatch Interactive Watch Matcher — 3-Layer Adaptive Horological Calibration across 7 progressive questions to pair you with your #1 mathematical match.">
+  <title>Watch Matcher | HoroMatch 3-Layer Adaptive Calibration</title>
+
+  <!-- Custom Minimalist Watch Dial Favicon -->
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+
+  <!-- Font Awesome 6 Icons (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Shared Swiss Horology Editorial Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY ARCHITECTURAL NAVIGATION BAR (Shared Across All Pages)
+       ======================================================================== -->
+  <header class="site-header">
+    <nav class="navbar container" id="main-navbar" aria-label="Primary Horological Navigation">
+      <!-- Brand Logo -->
+      <a href="index.html" class="brand-logo notranslate" translate="no">
+        <img src="img/favicon.svg" alt="HoroMatch Watch Dial Emblem">
+        <span>Horo<span class="accent">Match</span></span>
+      </a>
+
+      <!-- Mobile Hamburger Toggle Button -->
+      <button class="menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <!-- Navigation Links -->
+      <ul class="nav-menu">
+        <li><a href="index.html#how-it-works" class="nav-link">01 / Methodology</a></li>
+        <li><a href="index.html#featured-picks" class="nav-link">02 / Catalog</a></li>
+        <li><a href="finder.html" class="nav-link active">03 / Watch Matcher</a></li>
+        <li><a href="horology.html" class="nav-link">04 / Horology</a></li>
+        <li><a href="corporate.html" class="nav-link">05 / About</a></li>
+        <li><a href="contact.html" class="nav-link">06 / Contact</a></li>
+      </ul>
+
+      <!-- Hairline Search Input & Creator Personal Social Icons -->
+      <div class="nav-actions">
+        <form class="nav-search" action="finder.html" method="get" role="search">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input type="search" name="q" placeholder="REF / CALIBER SEARCH..." aria-label="Search watch models">
+        </form>
+
+        <div class="nav-socials" aria-label="Creator Social Media Links">
+          <a href="https://www.linkedin.com/in/can-kayra-sunul-b92645324" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Can Kayra Sunul on LinkedIn" title="LinkedIn">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="https://www.instagram.com/can_kayras/" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Can Kayra Sunul on Instagram" title="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT — 3-LAYER ADAPTIVE WATCH MATCHER
+       ======================================================================== -->
+  <main>
+
+    <!-- Editorial Header Banner -->
+    <section class="finder-hero-strip">
+      <div class="container finder-hero-grid">
+        <div>
+          <span class="mono-brass">PROTOCOL // 3-LAYER ADAPTIVE CALIBRATION</span>
+          <h1>Interactive Horological <em>Matcher</em></h1>
+        </div>
+        <p class="finder-hero-meta">
+          Seven progressive questions across three diagnostic layers. Layer 02 dynamically branches according to your Layer 01 aesthetic persona to evaluate all 36 archive timepieces.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive Matcher Workspace -->
+    <section class="matcher-workspace" aria-label="Watch Matcher Evaluation">
+      <div class="container">
+
+        <!-- ==================================================================
+             PART 1: 7-QUESTION ADAPTIVE QUIZ LEDGER
+             ================================================================== -->
+        <article class="quiz-ledger-box" id="quiz-container">
+          <!-- Architectural Progress Header -->
+          <header class="quiz-progress-header">
+            <div class="progress-telemetry">
+              <span class="layer-badge-sharp" id="quiz-layer-badge">LAYER 01 // CHARACTER &amp; AESTHETIC</span>
+              <span class="step-counter-mono" id="quiz-step-counter">STEP 01 OF 07</span>
+            </div>
+            <div class="adaptive-track-indicator" id="quiz-track-indicator">
+              ACTIVE VECTOR: <strong>DIAGNOSING PERSONA...</strong>
+            </div>
+          </header>
+
+          <!-- Sharp Brass Hairline Progress Bar -->
+          <div class="progress-bar-track" aria-hidden="true">
+            <div class="progress-bar-fill" id="quiz-progress-fill"></div>
+          </div>
+
+          <!-- Dynamic Question & Options Container -->
+          <div class="quiz-question-stage">
+            <div class="question-prompt-header">
+              <span class="question-code" id="question-code">INQUIRY 01 // VISUAL DOCTRINE</span>
+              <h2 class="question-title" id="question-title">Loading horological protocol...</h2>
+              <p class="question-helper" id="question-helper"></p>
+            </div>
+
+            <!-- Options Grid (Populated via js/app.js) -->
+            <div class="options-ledger-grid" id="options-grid" role="radiogroup" aria-labelledby="question-title">
+              <!-- Dynamically rendered option cards -->
+            </div>
+          </div>
+
+          <!-- Quiz Navigation Controls (Back / Reset / Next) -->
+          <footer class="quiz-controls-bar">
+            <div class="quiz-controls-left">
+              <button type="button" class="btn btn-outline" id="btn-prev-step" disabled>
+                <i class="fa-solid fa-arrow-left-long"></i>
+                <span>Previous Step</span>
+              </button>
+              <button type="button" class="btn btn-outline" id="btn-reset-quiz">
+                <i class="fa-solid fa-rotate-left"></i>
+                <span>Reset Protocol</span>
+              </button>
+            </div>
+
+            <div class="quiz-controls-right">
+              <button type="button" class="btn btn-primary" id="btn-next-step" disabled>
+                <span id="btn-next-label">Next Question</span>
+                <i class="fa-solid fa-arrow-right-long"></i>
+              </button>
+            </div>
+          </footer>
+        </article>
+
+        <!-- ==================================================================
+             PART 2: RESULT DOSSIER SCREEN (#1 MATCH + 2 RUNNERS-UP)
+             ================================================================== -->
+        <section class="results-dossier-wrapper" id="results-container" aria-live="polite">
+          <!-- Top Status Banner -->
+          <div class="results-top-banner">
+            <div class="results-banner-left">
+              <span id="results-status-subtitle">CALIBRATION COMPLETE // 36 ARCHIVE CALIBERS EVALUATED</span>
+              <h2 id="results-status-title">Your Personal Horological Dossier</h2>
+            </div>
+            <button type="button" class="btn btn-brass" id="btn-retake-matcher">
+              <i class="fa-solid fa-rotate"></i>
+              <span>Recalibrate Profile</span>
+            </button>
+          </div>
+
+          <!-- Primary #1 Matched Watch Container (Populated by renderResults() in js/app.js) -->
+          <article class="primary-match-dossier" id="primary-match-card">
+            <!-- Dynamically rendered primary dossier -->
+          </article>
+
+          <!-- 2 Runner-Up Alternatives Container -->
+          <div class="runners-up-section" id="runners-up-wrapper">
+            <div class="runners-up-header">
+              <div>
+                <span class="mono-brass">ALTERNATIVE CALIBERS // RUNNERS-UP</span>
+                <h3>Secondary Mathematical Matches</h3>
+              </div>
+              <span class="mono-label">CLICK EITHER SPECIMEN TO INSPECT FULL DOSSIER</span>
+            </div>
+
+            <div class="runners-up-grid" id="runners-up-grid">
+              <!-- Dynamically rendered 2 runner-up cards -->
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       ARCHITECTURAL LEDGER FOOTER (Consistent Across All Pages)
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Column 1: Brand Identity -->
+        <div class="footer-col">
+          <a href="index.html" class="brand-logo notranslate" translate="no">
+            <img src="img/favicon.svg" alt="HoroMatch Emblem">
+            <span>Horo<span class="accent">Match</span></span>
+          </a>
+          <p>
+            An independent, hobby-driven horological discovery and informational platform helping enthusiasts explore character-rich watches via a 3-layer adaptive matching engine.
+          </p>
+          <span class="mono-brass" style="display: block; margin-bottom: 0.65rem;">CONNECT // CREATOR</span>
+          <div class="footer-socials">
+            <a href="https://www.linkedin.com/in/can-kayra-sunul-b92645324" target="_blank" rel="noopener noreferrer" aria-label="Can Kayra Sunul on LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://www.instagram.com/can_kayras/" target="_blank" rel="noopener noreferrer" aria-label="Can Kayra Sunul on Instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="mailto:contacthoromatch@gmail.com" aria-label="Email HoroMatch" title="contacthoromatch@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+
+        <!-- Column 2: System Directory -->
+        <div class="footer-col">
+          <h4 class="footer-heading">01 // Directory</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home Archive</a></li>
+            <li><a href="index.html#how-it-works">3-Layer Methodology</a></li>
+            <li><a href="index.html#featured-picks">Curated Catalog</a></li>
+            <li><a href="finder.html">Interactive Watch Matcher</a></li>
+            <li><a href="horology.html">Horology Guide &amp; Complications</a></li>
+            <li><a href="corporate.html">About the Project</a></li>
+            <li><a href="contact.html">Contact &amp; Feedback</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Horological Taxonomy -->
+        <div class="footer-col">
+          <h4 class="footer-heading">02 // Taxonomy</h4>
+          <ul class="footer-links">
+            <li><a href="finder.html?archetype=art">Avant-Garde &amp; Concept Dials</a></li>
+            <li><a href="finder.html?archetype=field">Alpinist &amp; Field Instruments</a></li>
+            <li><a href="finder.html?archetype=dress">Bauhaus &amp; Sartorial Minimalist</a></li>
+            <li><a href="finder.html?archetype=tool">Heritage Skin Divers</a></li>
+            <li><a href="finder.html?archetype=tool">Lunar &amp; High-Freq Chronographs</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Project Info & Contact -->
+        <div class="footer-col">
+          <h4 class="footer-heading">03 // Project Info</h4>
+          <ul class="footer-contact-list">
+            <li>
+              <i class="fa-solid fa-compass"></i>
+              <span>Independent Watch Discovery &amp; Hobby Project</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Istanbul, Türkiye (Digital Platform)</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <a href="mailto:contacthoromatch@gmail.com">contacthoromatch@gmail.com</a>
+            </li>
+            <li>
+              <i class="fa-solid fa-user-pen"></i>
+              <span>Created by Can Kayra Sunul</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <div class="container footer-bottom-inner">
+        <span>&copy; 2026 HOROMATCH — INDEPENDENT HOROLOGICAL DISCOVERY PROJECT.</span>
+        <span>ARCHITECTURE: SEMANTIC HTML5 // CSS3 GRID LEDGER // VANILLA JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Watch Database (36 Verified Calibers) & Application Engine -->
+  <script src="js/watches.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

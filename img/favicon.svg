@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Outer Watch Case (Brushed Brass Ring) -->
+  <circle cx="32" cy="32" r="29" fill="#0B192C" stroke="#C5A059" stroke-width="3.5"/>
+  <!-- Inner Chapter Ring -->
+  <circle cx="32" cy="32" r="24" fill="none" stroke="#C5A059" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.7"/>
+  <!-- Cardinal Hour Markers (12, 3, 6, 9) -->
+  <rect x="30.8" y="10" width="2.4" height="6" rx="1" fill="#C5A059"/>
+  <rect x="48" y="30.8" width="6" height="2.4" rx="1" fill="#C5A059"/>
+  <rect x="30.8" y="48" width="2.4" height="6" rx="1" fill="#C5A059"/>
+  <rect x="10" y="30.8" width="6" height="2.4" rx="1" fill="#C5A059"/>
+  <!-- Watch Crown at 3 o'clock -->
+  <rect x="60.5" y="28.5" width="3" height="7" rx="1" fill="#C5A059"/>
+  <!-- Dauphine-Style Hour Hand (pointing ~10 o'clock) -->
+  <line x1="32" y1="32" x2="21" y2="23" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <!-- Dauphine-Style Minute Hand (pointing ~2 o'clock) -->
+  <line x1="32" y1="32" x2="45" y2="19" stroke="#C5A059" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Center Pinion -->
+  <circle cx="32" cy="32" r="3" fill="#C5A059"/>
+  <circle cx="32" cy="32" r="1.2" fill="#0B192C"/>
+</svg>

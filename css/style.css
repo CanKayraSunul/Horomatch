@@ -1,0 +1,3415 @@
+/* ==========================================================================
+   HoroMatch — Swiss Horology Editorial Stylesheet
+   Aesthetic: Independent Watchmaker Catalog (Hodinkee × NOMOS × Swiss Grid)
+   Architecture: Pure CSS3 (Flexbox & CSS Grid), Razor-Sharp Hairline Ledger
+   ========================================================================== */
+
+/* 1. Google Fonts Import: Cormorant Garamond, Inter & Space Mono */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* 2. Design Tokens / CSS Custom Properties */
+:root {
+  /* Core Palette (Project Brief Mandatory Colors) */
+  --color-white: #FFFFFF;             /* Crisp Porcelain White */
+  --color-alabaster: #F6F8FB;         /* Soft Alabaster */
+  --color-navy: #0B192C;              /* Deep Midnight Navy */
+  --color-navy-deep: #07101D;         /* Archival Deep Navy */
+  --color-brass: #C5A059;             /* Warm Brushed Brass / Champagne */
+  --color-brass-muted: rgba(197, 160, 89, 0.22);
+  --color-slate: #52627A;             /* Supporting Neutral / Body Copy */
+
+  /* Architectural Hairline Borders (Zero Floating SaaS Shadows) */
+  --border-hairline: 1px solid rgba(11, 25, 44, 0.15);
+  --border-hairline-strong: 1px solid rgba(11, 25, 44, 0.3);
+  --border-navy-grid: 1px solid rgba(255, 255, 255, 0.14);
+  --border-brass: 1px solid #C5A059;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  /* Layout & Transitions */
+  --container-max: 1320px;
+  --radius-sharp: 0px;
+  --transition-crisp: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 3. Base Reset & Editorial Typography */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  color: var(--color-slate);
+  background-color: var(--color-white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--color-navy);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-crisp);
+}
+
+ul {
+  list-style: none;
+}
+
+img, svg {
+  max-width: 100%;
+  display: block;
+}
+
+/* 4. Architectural Utilities & Monospace Labels */
+.container {
+  width: 94%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-slate);
+}
+
+.mono-brass {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-brass);
+}
+
+/* Editorial Section Top Bar (Swiss Catalog Header) */
+.catalog-section-header {
+  display: grid;
+  grid-template-columns: 240px 1fr 280px;
+  align-items: end;
+  gap: 2rem;
+  padding: 4.5rem 0 2.5rem 0;
+  border-bottom: var(--border-hairline);
+}
+
+.catalog-index-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-navy);
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.catalog-index-tag::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 1px;
+  background-color: var(--color-brass);
+}
+
+.catalog-title {
+  font-size: clamp(2.35rem, 4vw, 3.5rem);
+  font-weight: 300;
+  color: var(--color-navy);
+  letter-spacing: -0.025em;
+}
+
+.catalog-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-brass);
+}
+
+.catalog-note {
+  font-size: 0.88rem;
+  color: var(--color-slate);
+  line-height: 1.55;
+  border-left: var(--border-brass);
+  padding-left: 1rem;
+}
+
+/* Architectural Sharp Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1rem 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  border-radius: var(--radius-sharp);
+  cursor: pointer;
+  transition: var(--transition-crisp);
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  border-color: var(--color-navy);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-brass);
+  border-color: var(--color-brass);
+  color: var(--color-navy);
+}
+
+.btn-primary i,
+.btn-outline i,
+.btn-brass i {
+  font-size: 0.8rem;
+  transition: transform 0.24s ease;
+}
+
+.btn:hover i {
+  transform: translateX(4px);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-navy);
+  border: var(--border-hairline-strong);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  border-color: var(--color-navy);
+}
+
+.btn-brass {
+  background-color: var(--color-brass);
+  color: var(--color-navy);
+  border-color: var(--color-brass);
+  font-weight: 700;
+}
+
+.btn-brass:hover {
+  background-color: var(--color-white);
+  border-color: var(--color-white);
+  color: var(--color-navy);
+}
+
+/* ==========================================================================
+   5. Sticky Architectural Navigation Bar (Shared Across All Pages)
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: var(--border-hairline);
+}
+
+.navbar {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  min-height: 74px;
+}
+
+/* Brand Logo Cell */
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-right: 2rem;
+  border-right: var(--border-hairline);
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 500;
+  color: var(--color-navy);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.brand-logo img {
+  width: 28px;
+  height: 28px;
+}
+
+.brand-logo span.accent {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--color-brass);
+  text-transform: none;
+}
+
+/* Navigation Links Ledger */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+  padding: 0 2rem;
+  flex-grow: 1;
+}
+
+.nav-link {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--color-navy);
+  padding: 0.4rem 0;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 1px;
+  background-color: var(--color-brass);
+  transition: width 0.24s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--color-brass);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Navbar Actions: Hairline Search Input + Social Icons */
+.nav-actions {
+  display: flex;
+  align-items: stretch;
+  border-left: var(--border-hairline);
+}
+
+.nav-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 1.25rem;
+  border-right: var(--border-hairline);
+}
+
+.nav-search i {
+  font-size: 0.75rem;
+  color: var(--color-slate);
+  margin-right: 0.6rem;
+}
+
+.nav-search input {
+  width: 170px;
+  padding: 0.35rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-navy);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid transparent;
+  border-radius: var(--radius-sharp);
+  outline: none;
+  transition: var(--transition-crisp);
+}
+
+.nav-search input::placeholder {
+  color: var(--color-slate);
+  opacity: 0.7;
+}
+
+.nav-search input:focus {
+  width: 205px;
+  border-bottom-color: var(--color-brass);
+}
+
+.nav-socials {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-left: 1rem;
+}
+
+.social-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: var(--color-navy);
+  font-size: 0.85rem;
+  border: 1px solid transparent;
+}
+
+.social-icon-link:hover {
+  color: var(--color-brass);
+  border-color: var(--color-brass);
+  background-color: var(--color-alabaster);
+}
+
+/* Mobile Hamburger Toggle */
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: var(--border-hairline);
+  color: var(--color-navy);
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sharp);
+  font-size: 1.05rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+}
+
+.menu-toggle:hover {
+  border-color: var(--color-brass);
+  color: var(--color-brass);
+}
+
+/* ==========================================================================
+   6. Asymmetric Architectural Hero Section (Technical Blueprint Grid)
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  background-color: var(--color-white);
+  /* Subtle Horological Technical Blueprint Grid Background */
+  background-image:
+    linear-gradient(to right, rgba(11, 25, 44, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 25, 44, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  border-bottom: var(--border-hairline);
+}
+
+/* Top Telemetry Strip inside Hero */
+.hero-telemetry-bar {
+  border-bottom: var(--border-hairline);
+  background-color: rgba(246, 248, 251, 0.75);
+}
+
+.hero-telemetry-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-slate);
+}
+
+.telemetry-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-navy);
+}
+
+.telemetry-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-brass);
+  display: inline-block;
+}
+
+/* Asymmetric Hero Split Ledger */
+.hero-ledger {
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  align-items: stretch;
+}
+
+.hero-editorial-col {
+  padding: 5.5rem 4rem 5.5rem 0;
+  border-right: var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero-ref-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-brass);
+  margin-bottom: 1.75rem;
+}
+
+.hero-ref-code::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background-color: var(--color-brass);
+}
+
+.hero-title {
+  font-size: clamp(3rem, 5.6vw, 5.1rem);
+  font-weight: 300;
+  color: var(--color-navy);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin-bottom: 2rem;
+}
+
+.hero-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-brass);
+}
+
+.hero-lead {
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: var(--color-slate);
+  max-width: 540px;
+  line-height: 1.7;
+  margin-bottom: 2.75rem;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 4rem;
+}
+
+/* Architectural 3-Column Spec Ledger Strip at Bottom of Hero Left */
+.hero-spec-ledger {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: var(--border-hairline);
+  padding-top: 1.75rem;
+  gap: 1.5rem;
+}
+
+.spec-cell {
+  border-left: 2px solid var(--color-brass);
+  padding-left: 1rem;
+}
+
+.spec-cell .spec-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--color-navy);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.spec-cell .spec-key {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-slate);
+}
+
+/* Right Column: Open Schematic Blueprint with Animated SVG Caliber */
+.hero-schematic-col {
+  position: relative;
+  padding: 3.5rem 0 3.5rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.schematic-corner-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-slate);
+  padding-bottom: 1rem;
+  border-bottom: var(--border-hairline);
+}
+
+.schematic-viewport {
+  position: relative;
+  padding: 2.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+
+/* Architectural Crosshair Corner Ticks (No Card Box) */
+.crosshair {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+
+.crosshair-tl {
+  top: 0;
+  left: 0;
+  border-top: 1px solid var(--color-navy);
+  border-left: 1px solid var(--color-navy);
+}
+
+.crosshair-tr {
+  top: 0;
+  right: 0;
+  border-top: 1px solid var(--color-navy);
+  border-right: 1px solid var(--color-navy);
+}
+
+.crosshair-bl {
+  bottom: 0;
+  left: 0;
+  border-bottom: 1px solid var(--color-navy);
+  border-left: 1px solid var(--color-navy);
+}
+
+.crosshair-br {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1px solid var(--color-navy);
+  border-right: 1px solid var(--color-navy);
+}
+
+.schematic-svg {
+  width: 100%;
+  max-width: 390px;
+  height: auto;
+}
+
+.live-clock-readout-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1rem;
+  margin-bottom: 1rem;
+  background-color: var(--color-alabaster);
+  border: var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-navy);
+}
+
+.schematic-readout-footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: var(--border-hairline);
+  padding-top: 1rem;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+}
+
+.readout-item span {
+  display: block;
+  color: var(--color-slate);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.2rem;
+}
+
+.readout-item strong {
+  color: var(--color-navy);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   7. Section A: #how-it-works — 3-Column Architectural Ledger
+   ========================================================================== */
+.ledger-section {
+  background-color: var(--color-white);
+  border-bottom: var(--border-hairline);
+}
+
+.architectural-ledger-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-left: var(--border-hairline);
+  border-right: var(--border-hairline);
+}
+
+.ledger-column {
+  padding: 3.75rem 2.75rem;
+  border-right: var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  background-color: var(--color-white);
+  transition: var(--transition-crisp);
+}
+
+.ledger-column:last-child {
+  border-right: none;
+}
+
+.ledger-column::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: var(--color-brass);
+  transition: width 0.35s ease;
+}
+
+.ledger-column:hover {
+  background-color: var(--color-alabaster);
+}
+
+.ledger-column:hover::before {
+  width: 100%;
+}
+
+.ledger-col-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 2.25rem;
+}
+
+/* Giant Thin Editorial Numeral (01 / 02 / 03) */
+.giant-index-num {
+  font-family: var(--font-display);
+  font-size: 4.75rem;
+  font-weight: 300;
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-navy);
+  letter-spacing: -0.04em;
+  transition: var(--transition-crisp);
+}
+
+.ledger-column:hover .giant-index-num {
+  color: var(--color-navy);
+  -webkit-text-stroke: 1px var(--color-navy);
+}
+
+.ledger-step-code {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-brass);
+  border: var(--border-brass);
+  padding: 0.25rem 0.6rem;
+}
+
+.ledger-column h3 {
+  font-size: 1.85rem;
+  font-weight: 400;
+  color: var(--color-navy);
+  margin-bottom: 1rem;
+}
+
+.ledger-column p {
+  font-size: 0.94rem;
+  color: var(--color-slate);
+  line-height: 1.68;
+  margin-bottom: 2.25rem;
+}
+
+.ledger-specs-table {
+  border-top: var(--border-hairline);
+  padding-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.ledger-spec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ledger-spec-row span:first-child {
+  color: var(--color-slate);
+}
+
+.ledger-spec-row span:last-child {
+  color: var(--color-navy);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   8. Section B: #featured-picks — Asymmetric Editorial Bento / Catalog Grid
+   ========================================================================== */
+.bento-section {
+  background-color: var(--color-alabaster);
+  border-bottom: var(--border-hairline);
+  padding-bottom: 5.5rem;
+}
+
+/* Asymmetric 12-Column Architectural Bento Grid */
+.editorial-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  border-top: var(--border-hairline);
+  border-left: var(--border-hairline);
+}
+
+.bento-cell {
+  border-right: var(--border-hairline);
+  border-bottom: var(--border-hairline);
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  transition: var(--transition-crisp);
+  overflow: hidden;
+}
+
+/* Asymmetric Spans: Row 1 (7 + 5), Row 2 (5 + 7) */
+.bento-span-7 {
+  grid-column: span 7;
+}
+
+.bento-span-5 {
+  grid-column: span 5;
+}
+
+/* High-Contrast Alternating Surfaces */
+.bento-surface-white {
+  background-color: var(--color-white);
+  color: var(--color-slate);
+}
+
+.bento-surface-navy {
+  background-color: var(--color-navy);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.bento-surface-navy h3 {
+  color: var(--color-white);
+}
+
+.bento-surface-navy .bento-ref {
+  color: var(--color-brass);
+}
+
+/* Sharp Architectural Hover Reveal */
+.bento-cell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  pointer-events: none;
+  transition: var(--transition-crisp);
+}
+
+.bento-cell:hover::after {
+  border-color: var(--color-brass);
+}
+
+.bento-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.bento-ref {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-navy);
+}
+
+.bento-case-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid currentColor;
+}
+
+.bento-main-layout {
+  display: grid;
+  grid-template-columns: 1fr 150px;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 2.25rem;
+}
+
+.bento-cell h3 {
+  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+  font-weight: 400;
+  margin-bottom: 0.85rem;
+}
+
+.bento-cell p {
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.bento-silhouette-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bento-silhouette-box svg {
+  width: 132px;
+  height: 132px;
+  transition: transform 0.35s ease;
+}
+
+.bento-cell:hover .bento-silhouette-box svg {
+  transform: scale(1.06) rotate(-2deg);
+}
+
+.bento-bottom-bar {
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(197, 160, 89, 0.28);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bento-models-mono {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bento-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-brass);
+  font-weight: 700;
+}
+
+.bento-surface-white .bento-action-link {
+  color: var(--color-navy);
+}
+
+.bento-cell:hover .bento-action-link {
+  color: var(--color-brass);
+}
+
+/* ==========================================================================
+   9. Section C: Deep Midnight Navy Curation Manifesto & Horological Pillars
+   ========================================================================== */
+.manifesto-section {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  border-bottom: var(--border-navy-grid);
+}
+
+.manifesto-top-split {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  border-bottom: var(--border-navy-grid);
+}
+
+.manifesto-headline-cell {
+  padding: 5rem 3.5rem 5rem 0;
+  border-right: var(--border-navy-grid);
+}
+
+.manifesto-headline-cell h2 {
+  color: var(--color-white);
+  font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+  font-weight: 300;
+  margin-top: 0.85rem;
+}
+
+.manifesto-headline-cell h2 em {
+  color: var(--color-brass);
+  font-style: italic;
+}
+
+.manifesto-prose-cell {
+  padding: 5rem 0 5rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.manifesto-prose-cell p {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.75;
+  margin-bottom: 1.75rem;
+}
+
+/* 4-Column Sharp Horological Pillars Matrix */
+.pillars-matrix {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-left: var(--border-navy-grid);
+  border-right: var(--border-navy-grid);
+}
+
+.pillar-cell {
+  padding: 3rem 2.25rem;
+  border-right: var(--border-navy-grid);
+  transition: var(--transition-crisp);
+}
+
+.pillar-cell:last-child {
+  border-right: none;
+}
+
+.pillar-cell:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.pillar-index-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-brass);
+  letter-spacing: 0.14em;
+  margin-bottom: 1.75rem;
+}
+
+.pillar-figure {
+  font-family: var(--font-display);
+  font-size: 3.1rem;
+  font-weight: 300;
+  color: var(--color-white);
+  line-height: 1;
+  margin-bottom: 0.85rem;
+}
+
+.pillar-cell h3 {
+  color: var(--color-brass);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.75rem;
+}
+
+.pillar-cell p {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+}
+
+/* Bottom Architectural Dispatch Bar */
+.manifesto-dispatch-bar {
+  border-top: var(--border-navy-grid);
+  padding: 2.75rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.dispatch-copy h3 {
+  color: var(--color-white);
+  font-size: 1.85rem;
+  font-weight: 300;
+  margin-bottom: 0.25rem;
+}
+
+.dispatch-copy p {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-brass);
+}
+
+/* ==========================================================================
+   10. Footer (Architectural Ledger Footer)
+   ========================================================================== */
+.site-footer {
+  background-color: var(--color-navy-deep);
+  color: rgba(255, 255, 255, 0.72);
+  border-top: 1px solid var(--color-brass);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  border-left: var(--border-navy-grid);
+  border-right: var(--border-navy-grid);
+}
+
+.footer-col {
+  padding: 4rem 2.25rem;
+  border-right: var(--border-navy-grid);
+}
+
+.footer-col:last-child {
+  border-right: none;
+}
+
+.footer-col .brand-logo {
+  color: var(--color-white);
+  border-right: none;
+  padding-right: 0;
+  margin-bottom: 1.25rem;
+}
+
+.footer-col p {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.64);
+  line-height: 1.65;
+  margin-bottom: 1.75rem;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.footer-socials a {
+  width: 36px;
+  height: 36px;
+  border: var(--border-navy-grid);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  font-size: 0.85rem;
+}
+
+.footer-socials a:hover {
+  background-color: var(--color-brass);
+  border-color: var(--color-brass);
+  color: var(--color-navy);
+}
+
+.footer-heading {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-brass);
+  margin-bottom: 1.5rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer-links a {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.footer-links a:hover {
+  color: var(--color-brass);
+  padding-left: 6px;
+}
+
+.footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  font-size: 0.86rem;
+}
+
+.footer-contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.footer-contact-list i {
+  color: var(--color-brass);
+  margin-top: 0.25rem;
+}
+
+.footer-bottom-bar {
+  border-top: var(--border-navy-grid);
+  padding: 1.5rem 0;
+}
+
+.footer-bottom-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ==========================================================================
+   11. Responsive Media Queries (Tablet & Mobile Viewports)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .catalog-section-header {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .hero-ledger {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-editorial-col {
+    padding: 4rem 0;
+    border-right: none;
+    border-bottom: var(--border-hairline);
+  }
+
+  .hero-schematic-col {
+    padding: 3.5rem 0;
+  }
+
+  .architectural-ledger-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ledger-column {
+    border-right: none;
+    border-bottom: var(--border-hairline);
+  }
+
+  .bento-span-7,
+  .bento-span-5 {
+    grid-column: span 12;
+  }
+
+  .manifesto-top-split {
+    grid-template-columns: 1fr;
+  }
+
+  .manifesto-headline-cell {
+    padding: 3.5rem 0 2rem 0;
+    border-right: none;
+    border-bottom: var(--border-navy-grid);
+  }
+
+  .manifesto-prose-cell {
+    padding: 2.5rem 0 3.5rem 0;
+  }
+
+  .pillars-matrix {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pillar-cell {
+    border-bottom: var(--border-navy-grid);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-col {
+    border-bottom: var(--border-navy-grid);
+  }
+}
+
+@media (max-width: 960px) {
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    padding: 0.75rem 0;
+  }
+
+  .brand-logo {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .nav-menu,
+  .nav-actions {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem 0;
+    border-left: none;
+    border-top: var(--border-hairline);
+    gap: 0.85rem;
+  }
+
+  .navbar.is-open .nav-menu,
+  .navbar.is-open .nav-actions {
+    display: flex;
+  }
+
+  .nav-search {
+    padding: 0.5rem 0;
+    border-right: none;
+    border-bottom: var(--border-hairline);
+  }
+
+  .nav-search input,
+  .nav-search input:focus {
+    width: 100%;
+  }
+
+  .nav-socials {
+    padding-left: 0;
+    padding-top: 0.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-telemetry-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .hero-spec-ledger {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-cell {
+    padding: 2rem 1.5rem;
+  }
+
+  .bento-main-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-silhouette-box {
+    justify-content: flex-start;
+  }
+
+  .pillars-matrix {
+    grid-template-columns: 1fr;
+  }
+
+  .manifesto-dispatch-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   12. Navbar Live Search Dropdown (All Pages)
+   ========================================================================== */
+.nav-search {
+  position: relative;
+}
+
+.search-dropdown {
+  position: absolute;
+  top: 100%;
+  right: -1px;
+  width: 375px;
+  max-height: 440px;
+  overflow-y: auto;
+  background-color: var(--color-white);
+  border: var(--border-hairline-strong);
+  border-top: 2px solid var(--color-brass);
+  z-index: 1200;
+  display: none;
+}
+
+.search-dropdown.is-visible {
+  display: block;
+}
+
+.search-section-header {
+  padding: 0.45rem 1rem;
+  background-color: var(--color-navy);
+  color: var(--color-brass);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  border-bottom: var(--border-hairline);
+}
+
+.search-result-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  border-bottom: var(--border-hairline);
+  cursor: pointer;
+  transition: var(--transition-crisp);
+}
+
+.search-result-item:last-child {
+  border-bottom: none;
+}
+
+.search-result-item:hover {
+  background-color: var(--color-alabaster);
+  padding-left: 1.25rem;
+}
+
+.search-item-main strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: var(--color-navy);
+  line-height: 1.15;
+}
+
+.search-item-main span {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-slate);
+}
+
+.search-item-price,
+.search-item-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-brass);
+  flex-shrink: 0;
+}
+
+.search-empty-state {
+  padding: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-slate);
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   13. Interactive Watch Matcher Page (finder.html)
+   ========================================================================== */
+.finder-hero-strip {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  border-bottom: var(--border-brass);
+  padding: 3rem 0 2.5rem 0;
+}
+
+.finder-hero-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  align-items: end;
+  gap: 2rem;
+}
+
+.finder-hero-grid h1 {
+  color: var(--color-white);
+  font-size: clamp(2.3rem, 4.2vw, 3.6rem);
+  font-weight: 300;
+  margin-top: 0.65rem;
+}
+
+.finder-hero-grid h1 em {
+  color: var(--color-brass);
+  font-style: italic;
+}
+
+.finder-hero-meta {
+  border-left: var(--border-brass);
+  padding-left: 1.25rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+/* Quiz Architectural Frame */
+.matcher-workspace {
+  background-color: var(--color-white);
+  background-image:
+    linear-gradient(to right, rgba(11, 25, 44, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 25, 44, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  min-height: 640px;
+  padding: 3.5rem 0 5.5rem 0;
+  border-bottom: var(--border-hairline);
+}
+
+.quiz-ledger-box {
+  background-color: var(--color-white);
+  border: var(--border-hairline-strong);
+}
+
+/* Architectural Progress Header */
+.quiz-progress-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.35rem 2.25rem;
+  background-color: var(--color-alabaster);
+  border-bottom: var(--border-hairline);
+}
+
+.progress-telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.layer-badge-sharp {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  background-color: var(--color-navy);
+  color: var(--color-brass);
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--color-navy);
+}
+
+.step-counter-mono {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-navy);
+}
+
+.adaptive-track-indicator {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-slate);
+}
+
+.adaptive-track-indicator strong {
+  color: var(--color-navy);
+}
+
+/* Sharp Hairline Progress Bar */
+.progress-bar-track {
+  width: 100%;
+  height: 3px;
+  background-color: rgba(11, 25, 44, 0.12);
+  position: relative;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: var(--color-brass);
+  width: 14.28%;
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Question Prompt Stage */
+.quiz-question-stage {
+  padding: 3rem 2.5rem 2.5rem 2.5rem;
+}
+
+.question-prompt-header {
+  max-width: 840px;
+  margin-bottom: 2.5rem;
+}
+
+.question-code {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-brass);
+  margin-bottom: 0.65rem;
+}
+
+.question-title {
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  font-weight: 400;
+  color: var(--color-navy);
+  margin-bottom: 0.65rem;
+}
+
+.question-helper {
+  font-size: 0.94rem;
+  color: var(--color-slate);
+}
+
+/* Options Architectural Grid */
+.options-ledger-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: var(--border-hairline);
+  border-left: var(--border-hairline);
+}
+
+.option-card-btn {
+  background-color: var(--color-white);
+  border: none;
+  border-right: var(--border-hairline);
+  border-bottom: var(--border-hairline);
+  padding: 2rem;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  position: relative;
+  transition: var(--transition-crisp);
+  font-family: var(--font-sans);
+}
+
+.option-card-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 0px;
+  background-color: var(--color-brass);
+  transition: width 0.2s ease;
+}
+
+.option-card-btn:hover {
+  background-color: var(--color-alabaster);
+}
+
+.option-card-btn:hover::before {
+  width: 4px;
+}
+
+.option-card-btn.is-selected {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+.option-card-btn.is-selected::before {
+  width: 5px;
+}
+
+.option-top-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.option-index-mono {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-brass);
+}
+
+.option-check-indicator {
+  width: 18px;
+  height: 18px;
+  border: var(--border-hairline-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  color: transparent;
+}
+
+.option-card-btn.is-selected .option-check-indicator {
+  border-color: var(--color-brass);
+  background-color: var(--color-brass);
+  color: var(--color-navy);
+}
+
+.option-card-btn h3 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 500;
+  color: var(--color-navy);
+  margin-bottom: 0.45rem;
+}
+
+.option-card-btn.is-selected h3 {
+  color: var(--color-white);
+}
+
+.option-card-btn p {
+  font-size: 0.88rem;
+  color: var(--color-slate);
+  line-height: 1.55;
+}
+
+.option-card-btn.is-selected p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.option-tag-hint {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-slate);
+  padding-top: 0.75rem;
+  border-top: var(--border-hairline);
+  width: 100%;
+}
+
+.option-card-btn.is-selected .option-tag-hint {
+  color: var(--color-brass);
+  border-top-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Quiz Control Footer (Back / Reset / Next) */
+.quiz-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 2.5rem;
+  background-color: var(--color-alabaster);
+  border-top: var(--border-hairline);
+}
+
+.quiz-controls-left,
+.quiz-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.btn[disabled] {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   14. Result Dossier Screen (#1 Match + 2 Runner-Up Alternatives)
+   ========================================================================== */
+.results-dossier-wrapper {
+  display: none;
+}
+
+.results-dossier-wrapper.is-active {
+  display: block;
+}
+
+.results-top-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.5rem 2.25rem;
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  border: var(--border-hairline-strong);
+  border-bottom: 2px solid var(--color-brass);
+}
+
+.results-banner-left span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-brass);
+  margin-bottom: 0.25rem;
+}
+
+.results-banner-left h2 {
+  color: var(--color-white);
+  font-size: 1.85rem;
+  font-weight: 300;
+}
+
+/* Primary #1 Matched Watch Architectural Dossier */
+.primary-match-dossier {
+  background-color: var(--color-white);
+  border-left: var(--border-hairline-strong);
+  border-right: var(--border-hairline-strong);
+  border-bottom: var(--border-hairline-strong);
+}
+
+.dossier-main-split {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  border-bottom: var(--border-hairline);
+}
+
+/* Left Column: Bespoke SVG Watch Schematic Stage */
+.dossier-schematic-stage {
+  background-color: var(--color-alabaster);
+  border-right: var(--border-hairline);
+  padding: 2.75rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.schematic-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-slate);
+  padding-bottom: 1rem;
+  border-bottom: var(--border-hairline);
+}
+
+.match-percentage-badge {
+  background-color: var(--color-navy);
+  color: var(--color-brass);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--color-brass);
+}
+
+.watch-schematic-canvas {
+  padding: 2.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin: 1rem 0;
+}
+
+.watch-schematic-canvas svg {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+}
+
+.schematic-stage-bottom {
+  border-top: var(--border-hairline);
+  padding-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.schematic-price-tag {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+/* Right Column: Watch Identity, Match Reason & Technical Specs Table */
+.dossier-details-col {
+  padding: 2.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.dossier-eyebrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.dossier-ref-mono {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-brass);
+}
+
+.dossier-tags-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.sharp-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.2rem 0.55rem;
+  background-color: var(--color-alabaster);
+  border: var(--border-hairline);
+  color: var(--color-navy);
+}
+
+.dossier-watch-title {
+  font-size: clamp(2.1rem, 3.4vw, 3rem);
+  font-weight: 400;
+  color: var(--color-navy);
+  margin-bottom: 1.5rem;
+}
+
+/* Personalized "Why It Matches You" Callout Box */
+.match-rationale-box {
+  background-color: var(--color-alabaster);
+  border-left: 3px solid var(--color-brass);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.match-rationale-box h4 {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-navy);
+  margin-bottom: 0.45rem;
+}
+
+.match-rationale-box p {
+  font-size: 0.93rem;
+  color: var(--color-navy);
+  line-height: 1.6;
+}
+
+/* Sharp 1px-Bordered Technical Specifications Table */
+.specs-ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.75rem;
+}
+
+.specs-ledger-table th,
+.specs-ledger-table td {
+  border: var(--border-hairline);
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 0.84rem;
+}
+
+.specs-ledger-table th {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-slate);
+  background-color: var(--color-alabaster);
+  width: 34%;
+}
+
+.specs-ledger-table td {
+  font-weight: 500;
+  color: var(--color-navy);
+}
+
+/* Lower Provenance, Online Links & Physical Boutiques Grid */
+.dossier-provenance-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+}
+
+.provenance-history-cell {
+  padding: 2.25rem 2.75rem;
+  border-right: var(--border-hairline);
+}
+
+.provenance-history-cell h4,
+.provenance-acquisition-cell h4 {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-brass);
+  margin-bottom: 0.85rem;
+}
+
+.provenance-history-cell p {
+  font-size: 0.93rem;
+  color: var(--color-slate);
+  line-height: 1.7;
+}
+
+.provenance-acquisition-cell {
+  padding: 2.25rem 2.75rem;
+  background-color: var(--color-alabaster);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.online-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.physical-stores-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.85rem;
+  color: var(--color-navy);
+}
+
+.physical-stores-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.physical-stores-list i {
+  color: var(--color-brass);
+  margin-top: 0.25rem;
+}
+
+/* 2 Runner-Up Alternatives Section */
+.runners-up-section {
+  margin-top: 3rem;
+}
+
+.runners-up-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: var(--border-hairline-strong);
+  margin-bottom: 1.5rem;
+}
+
+.runners-up-header h3 {
+  font-size: 1.75rem;
+  font-weight: 400;
+}
+
+.runners-up-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
+}
+
+.runner-up-card {
+  background-color: var(--color-white);
+  border: var(--border-hairline-strong);
+  display: grid;
+  grid-template-columns: 165px 1fr;
+  cursor: pointer;
+  transition: var(--transition-crisp);
+  position: relative;
+}
+
+.runner-up-card:hover {
+  border-color: var(--color-brass);
+  background-color: var(--color-alabaster);
+}
+
+.runner-up-schematic {
+  background-color: var(--color-alabaster);
+  border-right: var(--border-hairline);
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.runner-up-schematic svg {
+  width: 115px;
+  height: 115px;
+}
+
+.runner-up-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.runner-up-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.runner-rank-mono {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-brass);
+}
+
+.runner-score-mono {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  background-color: var(--color-alabaster);
+  padding: 0.15rem 0.5rem;
+  border: var(--border-hairline);
+}
+
+.runner-up-body h4 {
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin-bottom: 0.35rem;
+}
+
+.runner-up-meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-slate);
+  margin-bottom: 0.85rem;
+}
+
+.runner-swap-cta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-navy);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.runner-up-card:hover .runner-swap-cta {
+  color: var(--color-brass);
+}
+
+/* Responsive Adjustments for Finder Page */
+@media (max-width: 1024px) {
+  .finder-hero-grid,
+  .dossier-main-split,
+  .dossier-provenance-grid,
+  .runners-up-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dossier-schematic-stage,
+  .provenance-history-cell {
+    border-right: none;
+    border-bottom: var(--border-hairline);
+  }
+}
+
+@media (max-width: 768px) {
+  .options-ledger-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quiz-question-stage,
+  .dossier-details-col,
+  .provenance-history-cell,
+  .provenance-acquisition-cell {
+    padding: 1.75rem 1.35rem;
+  }
+
+  .quiz-controls-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1.25rem;
+  }
+
+  .quiz-controls-left,
+  .quiz-controls-right {
+    justify-content: space-between;
+  }
+
+  .runner-up-card {
+    grid-template-columns: 1fr;
+  }
+
+  .runner-up-schematic {
+    border-right: none;
+    border-bottom: var(--border-hairline);
+  }
+
+  .search-dropdown {
+    width: 100%;
+    left: 0;
+    right: 0;
+  }
+}
+
+/* ==========================================================================
+   15. Corporate Page (corporate.html) — Brand Story, Standards & Advisory
+   ========================================================================== */
+.corporate-story-section {
+  background-color: var(--color-white);
+  border-bottom: var(--border-hairline);
+}
+
+.corporate-story-ledger {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  border-left: var(--border-hairline);
+  border-right: var(--border-hairline);
+}
+
+.story-title-col {
+  padding: 4.5rem 3.5rem;
+  border-right: var(--border-hairline);
+  background-color: var(--color-alabaster);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.story-title-col h2 {
+  font-size: clamp(2.15rem, 3.5vw, 3.1rem);
+  font-weight: 300;
+  color: var(--color-navy);
+  margin: 0.85rem 0 1.5rem 0;
+}
+
+.story-title-col h2 em {
+  color: var(--color-brass);
+  font-style: italic;
+}
+
+.story-quote-block {
+  border-left: 2px solid var(--color-brass);
+  padding-left: 1.25rem;
+  margin-top: 2rem;
+}
+
+.story-quote-block p {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--color-navy);
+  line-height: 1.4;
+  margin-bottom: 0.5rem;
+}
+
+.story-prose-col {
+  padding: 4.5rem 3.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.story-prose-col p {
+  font-size: 0.96rem;
+  color: var(--color-slate);
+  line-height: 1.75;
+}
+
+.story-metrics-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: var(--border-hairline);
+  padding-top: 1.75rem;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.story-metric-cell strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 400;
+  color: var(--color-navy);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.story-metric-cell span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-slate);
+}
+
+/* 4-Column Horological Evaluation Standards Grid (01, 02, 03, 04) */
+.standards-section {
+  background-color: var(--color-white);
+  border-bottom: var(--border-hairline);
+}
+
+.standards-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-left: var(--border-hairline);
+  border-right: var(--border-hairline);
+}
+
+.standard-card {
+  padding: 3rem 2.15rem;
+  border-right: var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  background-color: var(--color-white);
+  transition: var(--transition-crisp);
+}
+
+.standard-card:last-child {
+  border-right: none;
+}
+
+.standard-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: var(--color-brass);
+  transition: width 0.3s ease;
+}
+
+.standard-card:hover {
+  background-color: var(--color-alabaster);
+}
+
+.standard-card:hover::before {
+  width: 100%;
+}
+
+.standard-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.standard-num-mono {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-brass);
+  letter-spacing: 0.14em;
+  border: var(--border-brass);
+  padding: 0.25rem 0.6rem;
+}
+
+.standard-icon {
+  color: var(--color-navy);
+  font-size: 1.05rem;
+}
+
+.standard-card h3 {
+  font-size: 1.55rem;
+  font-weight: 400;
+  color: var(--color-navy);
+  margin-bottom: 0.85rem;
+}
+
+.standard-card p {
+  font-size: 0.89rem;
+  color: var(--color-slate);
+  line-height: 1.65;
+  margin-bottom: 1.75rem;
+}
+
+.standard-criterion-tag {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-navy);
+  padding-top: 1rem;
+  border-top: var(--border-hairline);
+}
+
+/* Editorial & Advisory Board Grid */
+.advisory-section {
+  background-color: var(--color-alabaster);
+  border-bottom: var(--border-hairline);
+  padding-bottom: 5.5rem;
+}
+
+.advisory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: var(--border-hairline);
+  border-left: var(--border-hairline);
+}
+
+.advisor-card {
+  background-color: var(--color-white);
+  border-right: var(--border-hairline);
+  border-bottom: var(--border-hairline);
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: var(--transition-crisp);
+}
+
+.advisor-card:hover {
+  background-color: var(--color-navy);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.advisor-card:hover h3 {
+  color: var(--color-white);
+}
+
+.advisor-card:hover .advisor-specialty {
+  color: var(--color-brass);
+  border-top-color: rgba(255, 255, 255, 0.15);
+}
+
+.advisor-avatar-box {
+  width: 84px;
+  height: 84px;
+  margin-bottom: 1.75rem;
+  border: var(--border-hairline-strong);
+  background-color: var(--color-alabaster);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.advisor-card:hover .advisor-avatar-box {
+  border-color: var(--color-brass);
+  background-color: var(--color-navy-deep);
+}
+
+.advisor-avatar-box svg {
+  width: 64px;
+  height: 64px;
+}
+
+.advisor-role-mono {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-brass);
+  margin-bottom: 0.4rem;
+}
+
+.advisor-card h3 {
+  font-size: 1.55rem;
+  font-weight: 400;
+  margin-bottom: 0.75rem;
+}
+
+.advisor-card p {
+  font-size: 0.88rem;
+  line-height: 1.62;
+  margin-bottom: 1.5rem;
+}
+
+.advisor-specialty {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-navy);
+  padding-top: 0.9rem;
+  border-top: var(--border-hairline);
+}
+
+/* ==========================================================================
+   16. Contact Page (contact.html) — Boutique Details, Form & Map
+   ========================================================================== */
+.contact-ledger-section {
+  background-color: var(--color-white);
+  border-bottom: var(--border-hairline);
+}
+
+.contact-split-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  border-left: var(--border-hairline);
+  border-right: var(--border-hairline);
+}
+
+/* Left Column: Boutique Coordinates & Details */
+.contact-atelier-col {
+  padding: 4rem 3.25rem;
+  background-color: var(--color-alabaster);
+  border-right: var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.contact-atelier-col h2 {
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 300;
+  margin: 0.65rem 0 1rem 0;
+}
+
+.contact-atelier-intro {
+  font-size: 0.93rem;
+  color: var(--color-slate);
+  margin-bottom: 2.5rem;
+}
+
+.contact-details-ledger {
+  display: flex;
+  flex-direction: column;
+  border-top: var(--border-hairline);
+}
+
+.contact-detail-row {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 1rem;
+  padding: 1.35rem 0;
+  border-bottom: var(--border-hairline);
+  align-items: start;
+}
+
+.contact-icon-square {
+  width: 40px;
+  height: 40px;
+  background-color: var(--color-white);
+  border: var(--border-hairline-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-navy);
+  font-size: 0.95rem;
+}
+
+.contact-detail-row .mono-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--color-brass);
+}
+
+.contact-detail-row strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--color-navy);
+  margin-bottom: 0.15rem;
+}
+
+.contact-detail-row p {
+  font-size: 0.86rem;
+  color: var(--color-slate);
+}
+
+/* Right Column: Interactive Validated Contact Form */
+.contact-form-col {
+  padding: 4rem 3.5rem;
+  background-color: var(--color-white);
+}
+
+.contact-form-header {
+  margin-bottom: 2.25rem;
+}
+
+.contact-form-header h2 {
+  font-size: 2.2rem;
+  font-weight: 300;
+  margin-top: 0.5rem;
+}
+
+.architectural-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-field label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-navy);
+  font-weight: 700;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  color: var(--color-navy);
+  background-color: var(--color-alabaster);
+  border: var(--border-hairline-strong);
+  border-radius: var(--radius-sharp);
+  outline: none;
+  transition: var(--transition-crisp);
+}
+
+.form-field textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  background-color: var(--color-white);
+  border-color: var(--color-brass);
+}
+
+.form-field.has-error input,
+.form-field.has-error select,
+.form-field.has-error textarea {
+  border-color: #B91C1C;
+  background-color: rgba(185, 28, 28, 0.03);
+}
+
+.field-error-msg {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #B91C1C;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: none;
+}
+
+.form-field.has-error .field-error-msg {
+  display: block;
+}
+
+/* Form Submission Feedback Box */
+.form-feedback-banner {
+  display: none;
+  padding: 1.35rem 1.5rem;
+  border: 1px solid var(--color-brass);
+  border-left: 4px solid var(--color-brass);
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  margin-top: 0.5rem;
+}
+
+.form-feedback-banner.is-visible {
+  display: block;
+}
+
+.form-feedback-banner strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-brass);
+  margin-bottom: 0.35rem;
+}
+
+.form-feedback-banner p {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Embedded Google Maps Section */
+.map-archive-section {
+  background-color: var(--color-alabaster);
+  padding: 4rem 0 5.5rem 0;
+  border-bottom: var(--border-hairline);
+}
+
+.map-frame-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  border: var(--border-hairline-strong);
+  border-bottom: 2px solid var(--color-brass);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.map-iframe-wrapper {
+  border-left: var(--border-hairline-strong);
+  border-right: var(--border-hairline-strong);
+  border-bottom: var(--border-hairline-strong);
+  background-color: var(--color-white);
+  line-height: 0;
+}
+
+.map-iframe-wrapper iframe {
+  width: 100%;
+  height: 440px;
+  border: 0;
+  filter: grayscale(18%) contrast(104%);
+}
+
+/* Responsive Media Queries for Corporate & Contact Pages */
+@media (max-width: 1120px) {
+  .corporate-story-ledger,
+  .contact-split-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .story-title-col,
+  .contact-atelier-col {
+    border-right: none;
+    border-bottom: var(--border-hairline);
+  }
+
+  .standards-grid-4,
+  .advisory-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .standard-card {
+    border-bottom: var(--border-hairline);
+  }
+}
+
+@media (max-width: 680px) {
+  .story-title-col,
+  .story-prose-col,
+  .contact-atelier-col,
+  .contact-form-col {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .story-metrics-bar,
+  .standards-grid-4,
+  .advisory-grid,
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Founder & Creator Single-Feature Architectural Ledger (corporate.html) */
+.founder-ledger-card {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  background-color: var(--color-white);
+  border: var(--border-hairline-strong);
+  border-top: 2px solid var(--color-brass);
+}
+
+.founder-emblem-col {
+  padding: 3.25rem 2.75rem;
+  border-right: var(--border-hairline);
+  background-color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.founder-emblem-col h3 {
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: var(--color-navy);
+  margin-bottom: 1.5rem;
+}
+
+.founder-statement-col {
+  padding: 3.25rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.founder-statement-col p {
+  font-size: 1.05rem;
+  color: var(--color-slate);
+  line-height: 1.8;
+}
+
+.founder-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+  padding-top: 1.35rem;
+  border-top: var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-slate);
+}
+
+.founder-meta-strip strong {
+  color: var(--color-navy);
+}
+
+@media (max-width: 960px) {
+  .founder-ledger-card {
+    grid-template-columns: 1fr;
+  }
+
+  .founder-emblem-col {
+    border-right: none;
+    border-bottom: var(--border-hairline);
+    padding: 2.25rem 1.75rem;
+  }
+
+  .founder-statement-col {
+    padding: 2.25rem 1.75rem;
+  }
+}
+
+/* ==========================================================================
+   17. Horology Guide & Complications Page (horology.html)
+   ========================================================================== */
+
+/* Section 01: Architectural Horology Timeline */
+.horology-timeline-section {
+  background-color: var(--color-white);
+  border-bottom: var(--border-hairline);
+  padding-bottom: 5rem;
+}
+
+.timeline-ledger {
+  border-left: var(--border-hairline);
+  border-right: var(--border-hairline);
+}
+
+.timeline-row {
+  display: grid;
+  grid-template-columns: 280px 1fr 270px;
+  border-bottom: var(--border-hairline);
+  background-color: var(--color-white);
+  transition: var(--transition-crisp);
+  position: relative;
+}
+
+.timeline-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0px;
+  background-color: var(--color-brass);
+  transition: width 0.25s ease;
+}
+
+.timeline-row:hover {
+  background-color: var(--color-alabaster);
+}
+
+.timeline-row:hover::before {
+  width: 4px;
+}
+
+.timeline-era-col {
+  padding: 2.5rem 2rem;
+  border-right: var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.timeline-date-mono {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-brass);
+  letter-spacing: 0.14em;
+}
+
+.timeline-epoch-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--color-navy);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.timeline-content-col {
+  padding: 2.5rem 2.75rem;
+  border-right: var(--border-hairline);
+}
+
+.timeline-content-col h3 {
+  font-size: 1.7rem;
+  font-weight: 400;
+  color: var(--color-navy);
+  margin-bottom: 0.65rem;
+}
+
+.timeline-content-col p {
+  font-size: 0.93rem;
+  color: var(--color-slate);
+  line-height: 1.7;
+}
+
+.timeline-milestone-col {
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: rgba(246, 248, 251, 0.55);
+}
+
+.timeline-milestone-col strong {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--color-navy);
+  margin-top: 0.35rem;
+  line-height: 1.3;
+}
+
+/* Section 02: Horology 101 Interactive Technical Glossary (Accordion) */
+.horology-glossary-section {
+  background-color: var(--color-alabaster);
+  border-bottom: var(--border-hairline);
+  padding-bottom: 5.5rem;
+}
+
+.glossary-accordion-stack {
+  border-top: var(--border-hairline-strong);
+  border-left: var(--border-hairline-strong);
+  border-right: var(--border-hairline-strong);
+}
+
+.accordion-card {
+  background-color: var(--color-white);
+  border-bottom: var(--border-hairline-strong);
+}
+
+.accordion-trigger {
+  width: 100%;
+  background-color: var(--color-white);
+  border: none;
+  padding: 1.85rem 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  text-align: left;
+  cursor: pointer;
+  transition: var(--transition-crisp);
+}
+
+.accordion-trigger:hover {
+  background-color: var(--color-alabaster);
+}
+
+.accordion-card.is-open .accordion-trigger {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  border-bottom: 2px solid var(--color-brass);
+}
+
+.accordion-num-mono {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-brass);
+  margin-bottom: 0.35rem;
+}
+
+.accordion-trigger h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  font-weight: 400;
+  color: var(--color-navy);
+}
+
+.accordion-card.is-open .accordion-trigger h3 {
+  color: var(--color-white);
+}
+
+.accordion-icon-box {
+  width: 38px;
+  height: 38px;
+  border: var(--border-hairline-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: var(--color-navy);
+  flex-shrink: 0;
+  transition: var(--transition-crisp);
+}
+
+.accordion-card.is-open .accordion-icon-box {
+  border-color: var(--color-brass);
+  background-color: var(--color-brass);
+  color: var(--color-navy);
+}
+
+.accordion-panel {
+  display: none;
+  background-color: var(--color-white);
+}
+
+.accordion-card.is-open .accordion-panel {
+  display: block;
+}
+
+.accordion-comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.glossary-sub-cell {
+  padding: 2.25rem;
+  border-right: var(--border-hairline);
+}
+
+.glossary-sub-cell:last-child {
+  border-right: none;
+}
+
+.glossary-sub-cell h4 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--color-navy);
+  margin: 0.45rem 0 0.75rem 0;
+}
+
+.glossary-sub-cell p {
+  font-size: 0.9rem;
+  color: var(--color-slate);
+  line-height: 1.68;
+}
+
+.glossary-sub-cell strong {
+  color: var(--color-navy);
+  font-weight: 600;
+}
+
+/* Section 03: Complications Guide Connected to WATCH_DATABASE */
+.complications-guide-section {
+  background-color: var(--color-white);
+  border-bottom: var(--border-hairline);
+  padding-bottom: 5.5rem;
+}
+
+.complications-ledger-grid {
+  display: flex;
+  flex-direction: column;
+  border-left: var(--border-hairline-strong);
+  border-right: var(--border-hairline-strong);
+  border-top: var(--border-hairline-strong);
+}
+
+.complication-row-card {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  border-bottom: var(--border-hairline-strong);
+  background-color: var(--color-white);
+}
+
+.complication-theory-col {
+  padding: 3rem 2.75rem;
+  border-right: var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.complication-top-tags {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.complication-code-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-brass);
+  border: var(--border-brass);
+  padding: 0.25rem 0.65rem;
+}
+
+.complication-theory-col h3 {
+  font-size: clamp(1.85rem, 2.6vw, 2.35rem);
+  font-weight: 400;
+  color: var(--color-navy);
+  margin-bottom: 0.9rem;
+}
+
+.complication-theory-col p {
+  font-size: 0.94rem;
+  color: var(--color-slate);
+  line-height: 1.72;
+  margin-bottom: 1.5rem;
+}
+
+.complication-use-case {
+  border-top: var(--border-hairline);
+  padding-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-navy);
+}
+
+.complication-use-case span {
+  color: var(--color-slate);
+}
+
+/* Right Half: Live Connected Specimen Card from WATCH_DATABASE */
+.complication-specimen-col {
+  background-color: var(--color-alabaster);
+  padding: 2.25rem;
+  display: grid;
+  grid-template-columns: 155px 1fr;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.complication-watch-schematic {
+  background-color: var(--color-white);
+  border: var(--border-hairline);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.complication-watch-schematic svg {
+  width: 125px;
+  height: 125px;
+}
+
+.complication-watch-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.complication-watch-info h4 {
+  font-size: 1.55rem;
+  font-weight: 500;
+  color: var(--color-navy);
+  margin-top: 0.15rem;
+}
+
+.complication-watch-specs {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-slate);
+  line-height: 1.6;
+}
+
+.complication-watch-specs strong {
+  color: var(--color-navy);
+}
+
+/* Responsive Media Queries for horology.html */
+@media (max-width: 1080px) {
+  .timeline-row {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-era-col,
+  .timeline-content-col {
+    border-right: none;
+    border-bottom: var(--border-hairline);
+    padding: 1.75rem;
+  }
+
+  .timeline-milestone-col {
+    padding: 1.5rem 1.75rem;
+  }
+
+  .accordion-comparison-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .glossary-sub-cell {
+    border-right: none;
+    border-bottom: var(--border-hairline);
+  }
+
+  .complication-row-card {
+    grid-template-columns: 1fr;
+  }
+
+  .complication-theory-col {
+    border-right: none;
+    border-bottom: var(--border-hairline);
+  }
+}
+
+@media (max-width: 640px) {
+  .complication-specimen-col {
+    grid-template-columns: 1fr;
+  }
+
+  .accordion-trigger {
+    padding: 1.35rem 1.25rem;
+  }
+}
+
+/* ==========================================================================
+   18. Featured Conversation // YouTube Editorial Video Section (horology.html)
+   ========================================================================== */
+.horology-video-section {
+  background-color: var(--color-alabaster);
+  border-bottom: var(--border-hairline);
+  padding-bottom: 5.5rem;
+}
+
+.video-editorial-ledger {
+  background-color: var(--color-white);
+  border: var(--border-hairline);
+}
+
+.video-frame-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.75rem;
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  border-bottom: 2px solid var(--color-brass);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.video-editorial-summary {
+  padding: 2rem 2.25rem;
+  border-bottom: var(--border-hairline);
+  background-color: var(--color-white);
+}
+
+.video-editorial-summary p {
+  font-size: 0.98rem;
+  color: var(--color-slate);
+  line-height: 1.75;
+  max-width: 960px;
+}
+
+.video-responsive-16x9 {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: var(--color-navy-deep);
+  border-bottom: var(--border-hairline);
+}
+
+.video-responsive-16x9 iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-fallback-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.75rem;
+  background-color: var(--color-alabaster);
+}
+
+.video-external-link {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-navy);
+  border-bottom: 1px solid var(--color-brass);
+  padding-bottom: 0.15rem;
+}
+
+.video-external-link:hover {
+  color: var(--color-brass);
+}
+
+/* Local file:// Editorial Video Poster Card Fallback (horology.html) */
+.video-poster-fallback-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-navy);
+  background-image:
+    linear-gradient(180deg, rgba(11, 25, 44, 0.55) 0%, rgba(7, 16, 29, 0.84) 100%),
+    url('https://img.youtube.com/vi/em1h5iaMMFY/hqdefault.jpg');
+  background-size: cover;
+  background-position: center;
+  color: var(--color-white);
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.video-poster-play-box {
+  width: 72px;
+  height: 72px;
+  background-color: var(--color-brass);
+  color: var(--color-navy);
+  border: 1px solid var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.55rem;
+  margin-bottom: 1.35rem;
+  transition: var(--transition-crisp);
+}
+
+.video-poster-fallback-card:hover .video-poster-play-box {
+  background-color: var(--color-white);
+  color: var(--color-navy);
+  transform: scale(1.06);
+}
+
+.video-poster-label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-brass);
+  background-color: rgba(11, 25, 44, 0.88);
+  border: 1px solid var(--color-brass);
+  padding: 0.45rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.video-poster-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  font-weight: 400;
+  color: var(--color-white);
+  max-width: 640px;
+}
+
+/* ==========================================================================
+   19. Local Watch Photographs (.watch-photo) with SVG Schematic Fallback
+   ========================================================================== */
+.watch-visual-slot {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-alabaster);
+}
+
+.watch-photo {
+  width: 100%;
+  max-width: 260px;
+  max-height: 260px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  padding: 0.75rem;
+  background-color: var(--color-alabaster);
+  border: var(--border-hairline);
+  transition: var(--transition-crisp);
+}
+
+.watch-schematic-canvas .watch-photo {
+  max-width: 280px;
+  max-height: 280px;
+  padding: 1rem;
+  background-color: var(--color-white);
+}
+
+.runner-up-schematic .watch-photo {
+  max-width: 120px;
+  max-height: 120px;
+  padding: 0.45rem;
+  background-color: var(--color-white);
+}
+
+.complication-watch-schematic .watch-photo {
+  max-width: 130px;
+  max-height: 130px;
+  padding: 0.45rem;
+  background-color: var(--color-white);
+}
